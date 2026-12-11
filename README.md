@@ -4,21 +4,21 @@
 
 The GitHub repository for the Cluttered mod.
 
-Cluttered is a furniture and decoration mod originally created by blake and YellowChuJelly. This repository is currently carrying an unofficial Fabric port of Cluttered 3.0.3 for Minecraft 26.3.
+Cluttered is a furniture and decoration mod originally created by blake and YellowChuJelly. This repository is currently carrying an unofficial Fabric port of Cluttered 3.0.3 for Minecraft 26.4.
 
 ## Unofficial Fabric Port
 
 This branch targets:
 
-- Minecraft 26.3
-- Fabric Loader 0.19.5 or newer
-- Fabric API 0.160.5 or newer
+- Minecraft 26.4
+- Fabric Loader 0.20.1 or newer
+- Fabric API 0.169.3 or newer
 - Java 25
 
 The generated jar uses an `unofficial` suffix so it is easy to distinguish from official releases:
 
 ```text
-build/libs/cluttered-3.0.3-26.3-0.3.0-fabric-unofficial.jar
+build/libs/cluttered-3.0.3-26.4-0.3.3-fabric-unofficial.jar
 ```
 
 This is not an official upstream release, and it is not a Forge jar.
@@ -79,13 +79,13 @@ build/libs/
 
 ## Testing Notes
 
-This branch has been built and launch-tested against Minecraft 26.3 with Fabric Loader 0.19.5 and Fabric API 0.160.5+26.3. Both a dedicated server and the client reach a fully loaded state. The generated recipes, advancements, loot tables, and custom tree features have been migrated to the 26.3 data formats.
+This branch has been built and launch-tested against Minecraft 26.4 with Fabric Loader 0.20.1 and Fabric API 0.169.3+26.4. Both a dedicated server and the client reach a fully loaded state. The generated recipes, advancements, loot tables, and custom tree features have been migrated to the 26.3 data formats and still load unchanged on 26.4.
 
 Shader packs are not specially integrated. Blocks that emit light use vanilla Minecraft light emission, which most shader packs can read normally, but emissive visuals still depend on the shader/resource-pack setup.
 
 ## Distribution Notes
 
-If you share this build, label it clearly as an unofficial Fabric port for Minecraft 26.3 and include or link to the matching source code for this branch.
+If you share this build, label it clearly as an unofficial Fabric port for Minecraft 26.4 and include or link to the matching source code for this branch.
 
 The project declares GNU GPL 3.0 licensing. See [LICENSE](LICENSE).
 

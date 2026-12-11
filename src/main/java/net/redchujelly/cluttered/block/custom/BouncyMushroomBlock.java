@@ -29,7 +29,7 @@ public class BouncyMushroomBlock extends CustomWoodBlock {
         } else {
             Vec3 movement = pEntity.getDeltaMovement();
             if (movement.y < -0.35D) {
-                pLevel.playSound(null, pPos, SoundEvents.SHROOMLIGHT_PLACE, SoundSource.BLOCKS,
+                pLevel.playSound(null, pPos, SoundEvents.SHROOMLIGHT.placeSound().orElseThrow().value(), SoundSource.BLOCKS,
                         Math.min(2.0F, (float) -movement.y),
                         Math.max(Math.min(2.0F, (float) (-movement.y * 1.3D)), 0.8F));
             }

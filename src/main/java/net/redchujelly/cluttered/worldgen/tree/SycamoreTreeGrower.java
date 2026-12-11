@@ -7,7 +7,6 @@ import net.redchujelly.cluttered.worldgen.ClutteredConfiguredFeatures;
 
 public final class SycamoreTreeGrower {
     public static final TreeGrower INSTANCE = new TreeGrower(
-            "cluttered_sycamore",
             WeightedList.of(ClutteredConfiguredFeatures.SYCAMORE_KEY),
             WeightedList.of(),
             WeightedList.of(),

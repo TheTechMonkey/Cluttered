@@ -25,12 +25,12 @@ public class CardboardBoxBlockEntity extends CustomStorageBlockEntity{
         this.openersCounter = new ContainerOpenersCounter() {
             @Override
             protected void onOpen(Level level, BlockPos blockPos, BlockState blockState) {
-                level.playSound(null, pPos, SoundEvents.SPORE_BLOSSOM_HIT, SoundSource.BLOCKS);
+                level.playSound(null, pPos, SoundEvents.SPORE_BLOSSOM.hitSound().orElseThrow().value(), SoundSource.BLOCKS);
             }
 
             @Override
             protected void onClose(Level level, BlockPos blockPos, BlockState blockState) {
-                level.playSound(null, pPos, SoundEvents.SPORE_BLOSSOM_HIT, SoundSource.BLOCKS);
+                level.playSound(null, pPos, SoundEvents.SPORE_BLOSSOM.hitSound().orElseThrow().value(), SoundSource.BLOCKS);
                 CardboardBoxBlock.updateOpenState(pPos, level);
             }
 

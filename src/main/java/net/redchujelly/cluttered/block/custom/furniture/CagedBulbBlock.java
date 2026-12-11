@@ -58,7 +58,7 @@ public class CagedBulbBlock extends DirectionalPillarBlock implements SimpleWate
 
     @Override
     public FluidState getFluidState(BlockState pState) {
-        return pState.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(pState);
+        return pState.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(pState);
     }
 
     @Override

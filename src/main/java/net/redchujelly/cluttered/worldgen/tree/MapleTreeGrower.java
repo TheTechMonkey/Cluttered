@@ -7,7 +7,6 @@ import net.redchujelly.cluttered.worldgen.ClutteredConfiguredFeatures;
 
 public final class MapleTreeGrower {
     public static final TreeGrower INSTANCE = new TreeGrower(
-            "cluttered_maple",
             WeightedList.of(ClutteredConfiguredFeatures.MAPLE_KEY),
             WeightedList.of(),
             WeightedList.of(),

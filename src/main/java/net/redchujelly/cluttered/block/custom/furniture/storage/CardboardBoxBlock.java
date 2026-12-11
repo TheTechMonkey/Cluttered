@@ -69,7 +69,7 @@ public class CardboardBoxBlock extends StorageBlock{
             } else {
                 pLevel.setBlock(pPos, pState.setValue(OPEN_STATE, CardboardBoxState.CLOSED), 2);
             }
-            pLevel.playSound(null, pPos, SoundEvents.CAVE_VINES_BREAK, SoundSource.BLOCKS);
+            pLevel.playSound(null, pPos, SoundEvents.CAVE_VINES.breakSound().orElseThrow().value(), SoundSource.BLOCKS);
         }
         return InteractionResult.CONSUME;
     }

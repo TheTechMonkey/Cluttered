@@ -64,10 +64,10 @@ public class EyeBlock extends Block {
             float random = pRandom.nextFloat();
             if (random < 0.08){
                 pLevel.scheduleTick(pPos, this, 0);
-                pLevel.playSound(null, pPos, SoundEvents.FROGSPAWN_BREAK, SoundSource.BLOCKS);
+                pLevel.playSound(null, pPos, SoundEvents.FROGSPAWN.breakSound().orElseThrow().value(), SoundSource.BLOCKS);
             } else if (random < 0.5) {
                 pLevel.setBlock(pPos, pState.setValue(LOOKING_LEFT, !pState.getValue(LOOKING_LEFT)), 2);
-                pLevel.playSound(null, pPos, SoundEvents.FROGSPAWNSTEP, SoundSource.BLOCKS);
+                pLevel.playSound(null, pPos, SoundEvents.FROGSPAWN.stepSound().orElseThrow().value(), SoundSource.BLOCKS);
             }
         }
     }
