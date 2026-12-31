@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "group": "chest_boat",
+  "ingredients": [
+    "minecraft:chest",
+    "cluttered:flowering_crabapple_boat"
+  ],
+  "result": {
+    "id": "cluttered:flowering_crabapple_chest_boat"
+  }
+}

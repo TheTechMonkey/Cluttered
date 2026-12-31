@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "group": "chest_boat",
+  "ingredients": [
+    "minecraft:chest",
+    "cluttered:blue_mushroom_boat"
+  ],
+  "result": {
+    "id": "cluttered:blue_mushroom_chest_boat"
+  }
+}

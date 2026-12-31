@@ -43,6 +43,7 @@ public class CreativeTabRegistration {
                         output.accept(BlockRegistration.WILLOW_BUTTON.get());
                         output.accept(ItemRegistration.WILLOW_SIGN.get());
                         output.accept(ItemRegistration.WILLOW_HANGING_SIGN.get());
+                        BoatRegistration.addToTab(output::accept, "willow");
                         output.accept(BlockRegistration.WILLOW_BOOKSHELF_BLACK_CAT.get());
                         output.accept(BlockRegistration.WILLOW_BOOKSHELF_CALICO_CAT.get());
                         output.accept(BlockRegistration.WILLOW_BOOKSHELF_COBWEB.get());
@@ -72,6 +73,7 @@ public class CreativeTabRegistration {
                         output.accept(BlockRegistration.FLOWERING_WILLOW_BUTTON.get());
                         output.accept(ItemRegistration.FLOWERING_WILLOW_SIGN.get());
                         output.accept(ItemRegistration.FLOWERING_WILLOW_HANGING_SIGN.get());
+                        BoatRegistration.addToTab(output::accept, "flowering_willow");
                         output.accept(BlockRegistration.FLOWERING_WILLOW_WINDOW.get());
                         output.accept(BlockRegistration.FLOWERING_WILLOW_WINDOW_PANE.get());
                         output.accept(BlockRegistration.FLOWERING_WILLOW_WAINSCOTING.get());
@@ -94,6 +96,7 @@ public class CreativeTabRegistration {
                         output.accept(BlockRegistration.POPLAR_BUTTON.get());
                         output.accept(ItemRegistration.POPLAR_SIGN.get());
                         output.accept(ItemRegistration.POPLAR_HANGING_SIGN.get());
+                        BoatRegistration.addToTab(output::accept, "poplar");
                         output.accept(BlockRegistration.POPLAR_BOOKSHELF.get());
                         output.accept(BlockRegistration.POPLAR_WINDOW.get());
                         output.accept(BlockRegistration.POPLAR_WINDOW_PANE.get());
@@ -118,6 +121,7 @@ public class CreativeTabRegistration {
                         output.accept(BlockRegistration.FLOWERING_POPLAR_BUTTON.get());
                         output.accept(ItemRegistration.FLOWERING_POPLAR_SIGN.get());
                         output.accept(ItemRegistration.FLOWERING_POPLAR_HANGING_SIGN.get());
+                        BoatRegistration.addToTab(output::accept, "flowering_poplar");
                         output.accept(BlockRegistration.FLOWERING_POPLAR_BOOKSHELF.get());
                         output.accept(BlockRegistration.FLOWERING_POPLAR_WINDOW.get());
                         output.accept(BlockRegistration.FLOWERING_POPLAR_WINDOW_PANE.get());
@@ -141,6 +145,7 @@ public class CreativeTabRegistration {
                         output.accept(BlockRegistration.CRABAPPLE_BUTTON.get());
                         output.accept(ItemRegistration.CRABAPPLE_SIGN.get());
                         output.accept(ItemRegistration.CRABAPPLE_HANGING_SIGN.get());
+                        BoatRegistration.addToTab(output::accept, "crabapple");
                         output.accept(BlockRegistration.CRABAPPLE_BOOKSHELF.get());
                         output.accept(BlockRegistration.CRABAPPLE_WINDOW.get());
                         output.accept(BlockRegistration.CRABAPPLE_WINDOW_PANE.get());
@@ -165,6 +170,7 @@ public class CreativeTabRegistration {
                         output.accept(BlockRegistration.FLOWERING_CRABAPPLE_BUTTON.get());
                         output.accept(ItemRegistration.FLOWERING_CRABAPPLE_SIGN.get());
                         output.accept(ItemRegistration.FLOWERING_CRABAPPLE_HANGING_SIGN.get());
+                        BoatRegistration.addToTab(output::accept, "flowering_crabapple");
                         output.accept(BlockRegistration.FLOWERING_CRABAPPLE_BOOKSHELF.get());
                         output.accept(BlockRegistration.FLOWERING_CRABAPPLE_WINDOW.get());
                         output.accept(BlockRegistration.FLOWERING_CRABAPPLE_WINDOW_PANE.get());
@@ -188,6 +194,7 @@ public class CreativeTabRegistration {
                         output.accept(BlockRegistration.SYCAMORE_BUTTON.get());
                         output.accept(ItemRegistration.SYCAMORE_SIGN.get());
                         output.accept(ItemRegistration.SYCAMORE_HANGING_SIGN.get());
+                        BoatRegistration.addToTab(output::accept, "sycamore");
                         output.accept(BlockRegistration.SYCAMORE_BOOKSHELF.get());
                         output.accept(BlockRegistration.SYCAMORE_WINDOW.get());
                         output.accept(BlockRegistration.SYCAMORE_WINDOW_PANE.get());
@@ -213,6 +220,7 @@ public class CreativeTabRegistration {
                         output.accept(BlockRegistration.MAPLE_BUTTON.get());
                         output.accept(ItemRegistration.MAPLE_SIGN.get());
                         output.accept(ItemRegistration.MAPLE_HANGING_SIGN.get());
+                        BoatRegistration.addToTab(output::accept, "fluorescent_maple");
                         output.accept(BlockRegistration.MAPLE_BOOKSHELF.get());
                         output.accept(BlockRegistration.MAPLE_WINDOW.get());
                         output.accept(BlockRegistration.MAPLE_WINDOW_PANE.get());
@@ -235,6 +243,7 @@ public class CreativeTabRegistration {
                         output.accept(BlockRegistration.BLUE_MUSHROOM_BUTTON.get());
                         output.accept(ItemRegistration.BLUE_MUSHROOM_SIGN.get());
                         output.accept(ItemRegistration.BLUE_MUSHROOM_HANGING_SIGN.get());
+                        BoatRegistration.addToTab(output::accept, "blue_mushroom");
                         output.accept(BlockRegistration.BLUE_MUSHROOM_BOOKSHELF.get());
                         output.accept(BlockRegistration.BLUE_MUSHROOM_WINDOW.get());
                         output.accept(BlockRegistration.BLUE_MUSHROOM_WINDOW_PANE.get());
@@ -257,6 +266,7 @@ public class CreativeTabRegistration {
                         output.accept(BlockRegistration.RED_MUSHROOM_BUTTON.get());
                         output.accept(ItemRegistration.RED_MUSHROOM_SIGN.get());
                         output.accept(ItemRegistration.RED_MUSHROOM_HANGING_SIGN.get());
+                        BoatRegistration.addToTab(output::accept, "red_mushroom");
                         output.accept(BlockRegistration.RED_MUSHROOM_BOOKSHELF.get());
                         output.accept(BlockRegistration.RED_MUSHROOM_WINDOW.get());
                         output.accept(BlockRegistration.RED_MUSHROOM_WINDOW_PANE.get());

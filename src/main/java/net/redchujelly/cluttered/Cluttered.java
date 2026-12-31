@@ -4,6 +4,7 @@ import com.mojang.logging.LogUtils;
 import net.fabricmc.api.ModInitializer;
 import net.redchujelly.cluttered.platform.BusGroup;
 import net.redchujelly.cluttered.setup.BlockRegistration;
+import net.redchujelly.cluttered.setup.BoatRegistration;
 import net.redchujelly.cluttered.setup.CreativeTabRegistration;
 import net.redchujelly.cluttered.setup.EntityTypeRegistration;
 import net.redchujelly.cluttered.setup.FoliagePlacerTypeRegistration;
@@ -24,6 +25,7 @@ public class Cluttered implements ModInitializer {
     public void onInitialize() {
         BusGroup eventBus = BusGroup.INSTANCE;
 
+        BoatRegistration.init();
         SoundRegistration.register(eventBus);
         ItemRegistration.register(eventBus);
         BlockRegistration.register(eventBus);

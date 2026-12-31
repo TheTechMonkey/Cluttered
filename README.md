@@ -18,7 +18,7 @@ This branch targets:
 The generated jar uses an `unofficial` suffix so it is easy to distinguish from official releases:
 
 ```text
-build/libs/cluttered-3.0.3-26.4-0.3.3-fabric-unofficial.jar
+build/libs/cluttered-3.0.3-26.4-0.3.5-fabric-unofficial.jar
 ```
 
 This is not an official upstream release, and it is not a Forge jar.
@@ -36,6 +36,7 @@ This is not an official upstream release, and it is not a Forge jar.
 - Added small single-flavor jam jars while keeping the original larger jam jar blocks.
 - Added glass-like block sounds for jam jars.
 - Added stonecutter recipe coverage for decorative material families.
+- Added a boat and a chest boat for each of the ten Cluttered woods. Their textures are the vanilla boat textures recolored with the matching plank colors (plus the vines and flowers from the flowering planks).
 
 ## Spanish Support
 
