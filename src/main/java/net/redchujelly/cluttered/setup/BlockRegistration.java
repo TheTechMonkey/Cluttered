@@ -45,6 +45,11 @@ import java.util.List;
 import java.util.function.Supplier;
 
 public class BlockRegistration {
+    /** Copying a vanilla wall sign also copies its drop and name, which are the vanilla sign's, so wall signs name their own. */
+    private static java.util.Optional<ResourceKey<net.minecraft.world.level.storage.loot.LootTable>> dropsOf(String block) {
+        return java.util.Optional.of(ResourceKey.create(Registries.LOOT_TABLE, Identifier.fromNamespaceAndPath("cluttered", "blocks/" + block)));
+    }
+
     public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(FabricRegistries.BLOCKS, Cluttered.MODID);
     private static final ResourceKey<ContextIntProvider> COMPOSTABLE_VERY_LOW = ResourceKey.create(
             Registries.CONTEXT_INT_PROVIDER,
@@ -96,11 +101,11 @@ public class BlockRegistration {
     public static final RegistryObject<Block> WILLOW_SIGN = BLOCKS.register("willow_sign",
             () -> new CustomStandingSignBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SIGN).setId(BLOCKS.key("willow_sign")).mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(DyeColor.PURPLE)), ClutteredWoodTypes.WILLOW));
     public static final RegistryObject<Block> WILLOW_WALL_SIGN = BLOCKS.register("willow_wall_sign",
-            () -> new CustomWallSignBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_WALL_SIGN).setId(BLOCKS.key("willow_wall_sign")).mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(DyeColor.PURPLE)), ClutteredWoodTypes.WILLOW));
+            () -> new CustomWallSignBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_WALL_SIGN).setId(BLOCKS.key("willow_wall_sign")).overrideLootTable(dropsOf("willow_sign")).overrideDescription("block.cluttered.willow_sign").mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(DyeColor.PURPLE)), ClutteredWoodTypes.WILLOW));
     public static final RegistryObject<Block> WILLOW_HANGING_SIGN = BLOCKS.register("willow_hanging_sign",
             () -> new CustomHangingSignBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_HANGING_SIGN).setId(BLOCKS.key("willow_hanging_sign")).mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(DyeColor.PURPLE)), ClutteredWoodTypes.WILLOW));
     public static final RegistryObject<Block> WILLOW_WALL_HANGING_SIGN = BLOCKS.register("willow_wall_hanging_sign",
-            () -> new CustomWallHangingSignBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_WALL_HANGING_SIGN).setId(BLOCKS.key("willow_wall_hanging_sign")).mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(DyeColor.PURPLE)), ClutteredWoodTypes.WILLOW));
+            () -> new CustomWallHangingSignBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_WALL_HANGING_SIGN).setId(BLOCKS.key("willow_wall_hanging_sign")).overrideLootTable(dropsOf("willow_hanging_sign")).overrideDescription("block.cluttered.willow_hanging_sign").mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(DyeColor.PURPLE)), ClutteredWoodTypes.WILLOW));
 
     public static final RegistryObject<Block> WILLOW_BOOKSHELF_BLACK_CAT = registerFuelBlock("willow_bookshelf_black_cat",
             () -> new CustomWoodBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.BOOKSHELF).setId(BLOCKS.key("willow_bookshelf_black_cat")).mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(DyeColor.PURPLE))), 300);
@@ -155,11 +160,11 @@ public class BlockRegistration {
     public static final RegistryObject<Block> FLOWERING_WILLOW_SIGN = BLOCKS.register("flowering_willow_sign",
             () -> new CustomStandingSignBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SIGN).setId(BLOCKS.key("flowering_willow_sign")).mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(DyeColor.PURPLE)), ClutteredWoodTypes.FLOWERING_WILLOW));
     public static final RegistryObject<Block> FLOWERING_WILLOW_WALL_SIGN = BLOCKS.register("flowering_willow_wall_sign",
-            () -> new CustomWallSignBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_WALL_SIGN).setId(BLOCKS.key("flowering_willow_wall_sign")).mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(DyeColor.PURPLE)), ClutteredWoodTypes.FLOWERING_WILLOW));
+            () -> new CustomWallSignBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_WALL_SIGN).setId(BLOCKS.key("flowering_willow_wall_sign")).overrideLootTable(dropsOf("flowering_willow_sign")).overrideDescription("block.cluttered.flowering_willow_sign").mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(DyeColor.PURPLE)), ClutteredWoodTypes.FLOWERING_WILLOW));
     public static final RegistryObject<Block> FLOWERING_WILLOW_HANGING_SIGN = BLOCKS.register("flowering_willow_hanging_sign",
             () -> new CustomHangingSignBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_HANGING_SIGN).setId(BLOCKS.key("flowering_willow_hanging_sign")).mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(DyeColor.PURPLE)), ClutteredWoodTypes.FLOWERING_WILLOW));
     public static final RegistryObject<Block> FLOWERING_WILLOW_WALL_HANGING_SIGN = BLOCKS.register("flowering_willow_wall_hanging_sign",
-            () -> new CustomWallHangingSignBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_WALL_HANGING_SIGN).setId(BLOCKS.key("flowering_willow_wall_hanging_sign")).mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(DyeColor.PURPLE)), ClutteredWoodTypes.FLOWERING_WILLOW));
+            () -> new CustomWallHangingSignBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_WALL_HANGING_SIGN).setId(BLOCKS.key("flowering_willow_wall_hanging_sign")).overrideLootTable(dropsOf("flowering_willow_hanging_sign")).overrideDescription("block.cluttered.flowering_willow_hanging_sign").mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(DyeColor.PURPLE)), ClutteredWoodTypes.FLOWERING_WILLOW));
 
     //POPLAR WOODSET
     public static final RegistryObject<Block> POPLAR_LOG = registerFuelBlock("poplar_log",
@@ -206,11 +211,11 @@ public class BlockRegistration {
     public static final RegistryObject<Block> POPLAR_SIGN = BLOCKS.register("poplar_sign",
             () -> new CustomStandingSignBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SIGN).setId(BLOCKS.key("poplar_sign")).mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(DyeColor.YELLOW)), ClutteredWoodTypes.POPLAR));
     public static final RegistryObject<Block> POPLAR_WALL_SIGN = BLOCKS.register("poplar_wall_sign",
-            () -> new CustomWallSignBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_WALL_SIGN).setId(BLOCKS.key("poplar_wall_sign")).mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(DyeColor.YELLOW)), ClutteredWoodTypes.POPLAR));
+            () -> new CustomWallSignBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_WALL_SIGN).setId(BLOCKS.key("poplar_wall_sign")).overrideLootTable(dropsOf("poplar_sign")).overrideDescription("block.cluttered.poplar_sign").mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(DyeColor.YELLOW)), ClutteredWoodTypes.POPLAR));
     public static final RegistryObject<Block> POPLAR_HANGING_SIGN = BLOCKS.register("poplar_hanging_sign",
             () -> new CustomHangingSignBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_HANGING_SIGN).setId(BLOCKS.key("poplar_hanging_sign")).mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(DyeColor.YELLOW)), ClutteredWoodTypes.POPLAR));
     public static final RegistryObject<Block> POPLAR_WALL_HANGING_SIGN = BLOCKS.register("poplar_wall_hanging_sign",
-            () -> new CustomWallHangingSignBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_WALL_HANGING_SIGN).setId(BLOCKS.key("poplar_wall_hanging_sign")).mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(DyeColor.YELLOW)), ClutteredWoodTypes.POPLAR));
+            () -> new CustomWallHangingSignBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_WALL_HANGING_SIGN).setId(BLOCKS.key("poplar_wall_hanging_sign")).overrideLootTable(dropsOf("poplar_hanging_sign")).overrideDescription("block.cluttered.poplar_hanging_sign").mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(DyeColor.YELLOW)), ClutteredWoodTypes.POPLAR));
 
 
     //FLOWERING POPLAR WOODSET
@@ -253,11 +258,11 @@ public class BlockRegistration {
     public static final RegistryObject<Block> FLOWERING_POPLAR_SIGN = BLOCKS.register("flowering_poplar_sign",
             () -> new CustomStandingSignBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SIGN).setId(BLOCKS.key("flowering_poplar_sign")).mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(DyeColor.YELLOW)), ClutteredWoodTypes.FLOWERING_POPLAR));
     public static final RegistryObject<Block> FLOWERING_POPLAR_WALL_SIGN = BLOCKS.register("flowering_poplar_wall_sign",
-            () -> new CustomWallSignBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_WALL_SIGN).setId(BLOCKS.key("flowering_poplar_wall_sign")).mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(DyeColor.YELLOW)), ClutteredWoodTypes.FLOWERING_POPLAR));
+            () -> new CustomWallSignBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_WALL_SIGN).setId(BLOCKS.key("flowering_poplar_wall_sign")).overrideLootTable(dropsOf("flowering_poplar_sign")).overrideDescription("block.cluttered.flowering_poplar_sign").mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(DyeColor.YELLOW)), ClutteredWoodTypes.FLOWERING_POPLAR));
     public static final RegistryObject<Block> FLOWERING_POPLAR_HANGING_SIGN = BLOCKS.register("flowering_poplar_hanging_sign",
             () -> new CustomHangingSignBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_HANGING_SIGN).setId(BLOCKS.key("flowering_poplar_hanging_sign")).mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(DyeColor.YELLOW)), ClutteredWoodTypes.FLOWERING_POPLAR));
     public static final RegistryObject<Block> FLOWERING_POPLAR_WALL_HANGING_SIGN = BLOCKS.register("flowering_poplar_wall_hanging_sign",
-            () -> new CustomWallHangingSignBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_WALL_HANGING_SIGN).setId(BLOCKS.key("flowering_poplar_wall_hanging_sign")).mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(DyeColor.YELLOW)), ClutteredWoodTypes.FLOWERING_POPLAR));
+            () -> new CustomWallHangingSignBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_WALL_HANGING_SIGN).setId(BLOCKS.key("flowering_poplar_wall_hanging_sign")).overrideLootTable(dropsOf("flowering_poplar_hanging_sign")).overrideDescription("block.cluttered.flowering_poplar_hanging_sign").mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(DyeColor.YELLOW)), ClutteredWoodTypes.FLOWERING_POPLAR));
 
     //CRABAPPLE WOODSET
     public static final RegistryObject<Block> CRABAPPLE_LOG = registerFuelBlock("crabapple_log",
@@ -304,11 +309,11 @@ public class BlockRegistration {
     public static final RegistryObject<Block> CRABAPPLE_SIGN = BLOCKS.register("crabapple_sign",
             () -> new CustomStandingSignBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SIGN).setId(BLOCKS.key("crabapple_sign")).mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(DyeColor.PINK)), ClutteredWoodTypes.CRABAPPLE));
     public static final RegistryObject<Block> CRABAPPLE_WALL_SIGN = BLOCKS.register("crabapple_wall_sign",
-            () -> new CustomWallSignBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_WALL_SIGN).setId(BLOCKS.key("crabapple_wall_sign")).mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(DyeColor.PINK)), ClutteredWoodTypes.CRABAPPLE));
+            () -> new CustomWallSignBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_WALL_SIGN).setId(BLOCKS.key("crabapple_wall_sign")).overrideLootTable(dropsOf("crabapple_sign")).overrideDescription("block.cluttered.crabapple_sign").mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(DyeColor.PINK)), ClutteredWoodTypes.CRABAPPLE));
     public static final RegistryObject<Block> CRABAPPLE_HANGING_SIGN = BLOCKS.register("crabapple_hanging_sign",
             () -> new CustomHangingSignBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_HANGING_SIGN).setId(BLOCKS.key("crabapple_hanging_sign")).mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(DyeColor.PINK)), ClutteredWoodTypes.CRABAPPLE));
     public static final RegistryObject<Block> CRABAPPLE_WALL_HANGING_SIGN = BLOCKS.register("crabapple_wall_hanging_sign",
-            () -> new CustomWallHangingSignBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_WALL_HANGING_SIGN).setId(BLOCKS.key("crabapple_wall_hanging_sign")).mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(DyeColor.PINK)), ClutteredWoodTypes.CRABAPPLE));
+            () -> new CustomWallHangingSignBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_WALL_HANGING_SIGN).setId(BLOCKS.key("crabapple_wall_hanging_sign")).overrideLootTable(dropsOf("crabapple_hanging_sign")).overrideDescription("block.cluttered.crabapple_hanging_sign").mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(DyeColor.PINK)), ClutteredWoodTypes.CRABAPPLE));
 
     //FLOWERING CRABAPPLE WOODSET
     public static final RegistryObject<Block> FLOWERING_CRABAPPLE_LOG = registerFuelBlock("flowering_crabapple_log",
@@ -350,11 +355,11 @@ public class BlockRegistration {
     public static final RegistryObject<Block> FLOWERING_CRABAPPLE_SIGN = BLOCKS.register("flowering_crabapple_sign",
             () -> new CustomStandingSignBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SIGN).setId(BLOCKS.key("flowering_crabapple_sign")).mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(DyeColor.PINK)), ClutteredWoodTypes.FLOWERING_CRABAPPLE));
     public static final RegistryObject<Block> FLOWERING_CRABAPPLE_WALL_SIGN = BLOCKS.register("flowering_crabapple_wall_sign",
-            () -> new CustomWallSignBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_WALL_SIGN).setId(BLOCKS.key("flowering_crabapple_wall_sign")).mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(DyeColor.PINK)), ClutteredWoodTypes.FLOWERING_CRABAPPLE));
+            () -> new CustomWallSignBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_WALL_SIGN).setId(BLOCKS.key("flowering_crabapple_wall_sign")).overrideLootTable(dropsOf("flowering_crabapple_sign")).overrideDescription("block.cluttered.flowering_crabapple_sign").mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(DyeColor.PINK)), ClutteredWoodTypes.FLOWERING_CRABAPPLE));
     public static final RegistryObject<Block> FLOWERING_CRABAPPLE_HANGING_SIGN = BLOCKS.register("flowering_crabapple_hanging_sign",
             () -> new CustomHangingSignBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_HANGING_SIGN).setId(BLOCKS.key("flowering_crabapple_hanging_sign")).mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(DyeColor.PINK)), ClutteredWoodTypes.FLOWERING_CRABAPPLE));
     public static final RegistryObject<Block> FLOWERING_CRABAPPLE_WALL_HANGING_SIGN = BLOCKS.register("flowering_crabapple_wall_hanging_sign",
-            () -> new CustomWallHangingSignBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_WALL_HANGING_SIGN).setId(BLOCKS.key("flowering_crabapple_wall_hanging_sign")).mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(DyeColor.PINK)), ClutteredWoodTypes.FLOWERING_CRABAPPLE));
+            () -> new CustomWallHangingSignBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_WALL_HANGING_SIGN).setId(BLOCKS.key("flowering_crabapple_wall_hanging_sign")).overrideLootTable(dropsOf("flowering_crabapple_hanging_sign")).overrideDescription("block.cluttered.flowering_crabapple_hanging_sign").mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(DyeColor.PINK)), ClutteredWoodTypes.FLOWERING_CRABAPPLE));
 
 
     //SYCAMORE WOODSET
@@ -402,11 +407,11 @@ public class BlockRegistration {
     public static final RegistryObject<Block> SYCAMORE_SIGN = BLOCKS.register("sycamore_sign",
             () -> new CustomStandingSignBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SIGN).setId(BLOCKS.key("sycamore_sign")).mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(DyeColor.GREEN)), ClutteredWoodTypes.SYCAMORE));
     public static final RegistryObject<Block> SYCAMORE_WALL_SIGN = BLOCKS.register("sycamore_wall_sign",
-            () -> new CustomWallSignBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_WALL_SIGN).setId(BLOCKS.key("sycamore_wall_sign")).mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(DyeColor.GREEN)), ClutteredWoodTypes.SYCAMORE));
+            () -> new CustomWallSignBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_WALL_SIGN).setId(BLOCKS.key("sycamore_wall_sign")).overrideLootTable(dropsOf("sycamore_sign")).overrideDescription("block.cluttered.sycamore_sign").mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(DyeColor.GREEN)), ClutteredWoodTypes.SYCAMORE));
     public static final RegistryObject<Block> SYCAMORE_HANGING_SIGN = BLOCKS.register("sycamore_hanging_sign",
             () -> new CustomHangingSignBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_HANGING_SIGN).setId(BLOCKS.key("sycamore_hanging_sign")).mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(DyeColor.GREEN)), ClutteredWoodTypes.SYCAMORE));
     public static final RegistryObject<Block> SYCAMORE_WALL_HANGING_SIGN = BLOCKS.register("sycamore_wall_hanging_sign",
-            () -> new CustomWallHangingSignBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_WALL_HANGING_SIGN).setId(BLOCKS.key("sycamore_wall_hanging_sign")).mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(DyeColor.GREEN)), ClutteredWoodTypes.SYCAMORE));
+            () -> new CustomWallHangingSignBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_WALL_HANGING_SIGN).setId(BLOCKS.key("sycamore_wall_hanging_sign")).overrideLootTable(dropsOf("sycamore_hanging_sign")).overrideDescription("block.cluttered.sycamore_hanging_sign").mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(DyeColor.GREEN)), ClutteredWoodTypes.SYCAMORE));
 
     //FLUORESCENT MAPLE WOODSET
     public static final RegistryObject<Block> MAPLE_LOG = registerFuelBlock("fluorescent_maple_log",
@@ -455,11 +460,11 @@ public class BlockRegistration {
     public static final RegistryObject<Block> MAPLE_SIGN = BLOCKS.register("fluorescent_maple_sign",
             () -> new CustomStandingSignBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SIGN).setId(BLOCKS.key("fluorescent_maple_sign")).mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(DyeColor.CYAN)).lightLevel(p -> 4), ClutteredWoodTypes.MAPLE));
     public static final RegistryObject<Block> MAPLE_WALL_SIGN = BLOCKS.register("fluorescent_maple_wall_sign",
-            () -> new CustomWallSignBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_WALL_SIGN).setId(BLOCKS.key("fluorescent_maple_wall_sign")).mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(DyeColor.CYAN)).lightLevel(p -> 4), ClutteredWoodTypes.MAPLE));
+            () -> new CustomWallSignBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_WALL_SIGN).setId(BLOCKS.key("fluorescent_maple_wall_sign")).overrideLootTable(dropsOf("fluorescent_maple_sign")).overrideDescription("block.cluttered.fluorescent_maple_sign").mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(DyeColor.CYAN)).lightLevel(p -> 4), ClutteredWoodTypes.MAPLE));
     public static final RegistryObject<Block> MAPLE_HANGING_SIGN = BLOCKS.register("fluorescent_maple_hanging_sign",
             () -> new CustomHangingSignBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_HANGING_SIGN).setId(BLOCKS.key("fluorescent_maple_hanging_sign")).mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(DyeColor.CYAN)).lightLevel(p -> 4), ClutteredWoodTypes.MAPLE));
     public static final RegistryObject<Block> MAPLE_WALL_HANGING_SIGN = BLOCKS.register("fluorescent_maple_wall_hanging_sign",
-            () -> new CustomWallHangingSignBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_WALL_HANGING_SIGN).setId(BLOCKS.key("fluorescent_maple_wall_hanging_sign")).mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(DyeColor.CYAN)).lightLevel(p -> 4), ClutteredWoodTypes.MAPLE));
+            () -> new CustomWallHangingSignBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_WALL_HANGING_SIGN).setId(BLOCKS.key("fluorescent_maple_wall_hanging_sign")).overrideLootTable(dropsOf("fluorescent_maple_hanging_sign")).overrideDescription("block.cluttered.fluorescent_maple_hanging_sign").mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(DyeColor.CYAN)).lightLevel(p -> 4), ClutteredWoodTypes.MAPLE));
 
 
     //BLUE MUSHROOM WOODSET
@@ -503,11 +508,11 @@ public class BlockRegistration {
     public static final RegistryObject<Block> BLUE_MUSHROOM_SIGN = BLOCKS.register("blue_mushroom_sign",
             () -> new CustomStandingSignBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.WARPED_SIGN).setId(BLOCKS.key("blue_mushroom_sign")).mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(DyeColor.BLUE)), ClutteredWoodTypes.BLUE_MUSHROOM));
     public static final RegistryObject<Block> BLUE_MUSHROOM_WALL_SIGN = BLOCKS.register("blue_mushroom_wall_sign",
-            () -> new CustomWallSignBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.WARPED_WALL_SIGN).setId(BLOCKS.key("blue_mushroom_wall_sign")).mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(DyeColor.BLUE)), ClutteredWoodTypes.BLUE_MUSHROOM));
+            () -> new CustomWallSignBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.WARPED_WALL_SIGN).setId(BLOCKS.key("blue_mushroom_wall_sign")).overrideLootTable(dropsOf("blue_mushroom_sign")).overrideDescription("block.cluttered.blue_mushroom_sign").mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(DyeColor.BLUE)), ClutteredWoodTypes.BLUE_MUSHROOM));
     public static final RegistryObject<Block> BLUE_MUSHROOM_HANGING_SIGN = BLOCKS.register("blue_mushroom_hanging_sign",
             () -> new CustomHangingSignBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.WARPED_HANGING_SIGN).setId(BLOCKS.key("blue_mushroom_hanging_sign")).mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(DyeColor.BLUE)), ClutteredWoodTypes.BLUE_MUSHROOM));
     public static final RegistryObject<Block> BLUE_MUSHROOM_WALL_HANGING_SIGN = BLOCKS.register("blue_mushroom_wall_hanging_sign",
-            () -> new CustomWallHangingSignBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.WARPED_WALL_HANGING_SIGN).setId(BLOCKS.key("blue_mushroom_wall_hanging_sign")).mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(DyeColor.BLUE)), ClutteredWoodTypes.BLUE_MUSHROOM));
+            () -> new CustomWallHangingSignBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.WARPED_WALL_HANGING_SIGN).setId(BLOCKS.key("blue_mushroom_wall_hanging_sign")).overrideLootTable(dropsOf("blue_mushroom_hanging_sign")).overrideDescription("block.cluttered.blue_mushroom_hanging_sign").mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(DyeColor.BLUE)), ClutteredWoodTypes.BLUE_MUSHROOM));
 
     //RED MUSHROOM WOODSET
     public static final RegistryObject<Block> RED_MUSHROOM_LOG = registerFuelBlock("red_mushroom_log",
@@ -550,11 +555,11 @@ public class BlockRegistration {
     public static final RegistryObject<Block> RED_MUSHROOM_SIGN = BLOCKS.register("red_mushroom_sign",
             () -> new CustomStandingSignBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CRIMSON_SIGN).setId(BLOCKS.key("red_mushroom_sign")).mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(DyeColor.RED)), ClutteredWoodTypes.RED_MUSHROOM));
     public static final RegistryObject<Block> RED_MUSHROOM_WALL_SIGN = BLOCKS.register("red_mushroom_wall_sign",
-            () -> new CustomWallSignBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CRIMSON_WALL_SIGN).setId(BLOCKS.key("red_mushroom_wall_sign")).mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(DyeColor.RED)), ClutteredWoodTypes.RED_MUSHROOM));
+            () -> new CustomWallSignBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CRIMSON_WALL_SIGN).setId(BLOCKS.key("red_mushroom_wall_sign")).overrideLootTable(dropsOf("red_mushroom_sign")).overrideDescription("block.cluttered.red_mushroom_sign").mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(DyeColor.RED)), ClutteredWoodTypes.RED_MUSHROOM));
     public static final RegistryObject<Block> RED_MUSHROOM_HANGING_SIGN = BLOCKS.register("red_mushroom_hanging_sign",
             () -> new CustomHangingSignBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CRIMSON_HANGING_SIGN).setId(BLOCKS.key("red_mushroom_hanging_sign")).mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(DyeColor.RED)), ClutteredWoodTypes.RED_MUSHROOM));
     public static final RegistryObject<Block> RED_MUSHROOM_WALL_HANGING_SIGN = BLOCKS.register("red_mushroom_wall_hanging_sign",
-            () -> new CustomWallHangingSignBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CRIMSON_WALL_HANGING_SIGN).setId(BLOCKS.key("red_mushroom_wall_hanging_sign")).mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(DyeColor.RED)), ClutteredWoodTypes.RED_MUSHROOM));
+            () -> new CustomWallHangingSignBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CRIMSON_WALL_HANGING_SIGN).setId(BLOCKS.key("red_mushroom_wall_hanging_sign")).overrideLootTable(dropsOf("red_mushroom_hanging_sign")).overrideDescription("block.cluttered.red_mushroom_hanging_sign").mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(DyeColor.RED)), ClutteredWoodTypes.RED_MUSHROOM));
 
 
     //CHALCEDONY SET

@@ -1,5 +1,10 @@
 package net.redchujelly.cluttered.block.custom;
 
+import net.redchujelly.cluttered.setup.TileEntityRegistration;
+import net.minecraft.world.level.block.entity.SignBlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.entity.BlockEntityTicker;
+import net.minecraft.world.level.Level;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.WallSignBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -17,4 +22,9 @@ public class CustomWallSignBlock extends WallSignBlock {
         return new ClutteredSignBlockEntity(pPos, pState);
     }
 
+    /** Vanilla only ticks its own sign type; ticking is what frees a sign whose editor walked away. */
+    @Override
+    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level pLevel, BlockState pState, BlockEntityType<T> pType) {
+        return createTickerHelper(pType, TileEntityRegistration.CLUTTERED_SIGN_BE.get(), SignBlockEntity::tick);
+    }
 }
